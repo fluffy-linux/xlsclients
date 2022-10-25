@@ -440,7 +440,7 @@ show_client_properties(void *closure)
     xcb_get_property_reply_t *wm_class = NULL;
     char *argv;
     int charsleft = cs->maxcmdlen;
-    int i;
+    unsigned int i;
 
     /*
      * get the WM_MACHINE and WM_COMMAND list of strings
