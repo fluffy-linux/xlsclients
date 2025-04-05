@@ -75,7 +75,7 @@ __attribute__((__cold__))
 #if __has_attribute(noreturn)
 __attribute__((noreturn))
 #endif
-usage(const char *errmsg)
+usage(const char *errmsg, int exitstatus)
 {
     if (errmsg != NULL)
 	fprintf (stderr, "%s: %s\n\n", ProgramName, errmsg);
@@ -83,7 +83,7 @@ usage(const char *errmsg)
     fprintf (stderr,
 	     "usage:  %s  [-display dpy] [-m len] [-[a][l]] [-version]\n",
 	     ProgramName);
-    exit (1);
+    exit (exitstatus);
 }
 
 typedef void (*queue_func)(void *closure);
@@ -175,16 +175,20 @@ main(int argc, char *argv[])
 
 	    switch (arg[1]) {
 	      case 'd':			/* -display dpyname */
-		if (++i >= argc) usage ("-display requires an argument");
+                if (++i >= argc)
+		    usage ("-display requires an argument", EXIT_FAILURE);
 		displayname = argv[i];
 		continue;
+	      case 'h':			/* -help */
+		usage (NULL, EXIT_SUCCESS);
 	      case 'm':			/* -max maxcmdlen */
-		if (++i >= argc) usage ("-max requires an argument");
+		if (++i >= argc)
+		    usage ("-max requires an argument", EXIT_FAILURE);
 		maxcmdlen = atoi (argv[i]);
 		continue;
 	      case 'v':			/* -version */
-		printf("%s\n", PACKAGE_STRING);
-		exit(0);
+		puts (PACKAGE_STRING);
+		exit (EXIT_SUCCESS);
 	    }
 
 	    for (cp = &arg[1]; *cp; cp++) {
@@ -198,13 +202,13 @@ main(int argc, char *argv[])
 		  default:
 		    fprintf (stderr, "%s: unrecognized argument -%s\n\n",
 			     ProgramName, cp);
-		    usage (NULL);
+		    usage (NULL, EXIT_FAILURE);
 		}
 	    }
 	} else {
 	    fprintf (stderr, "%s: unrecognized argument %s\n\n",
 		     ProgramName, arg);
-	    usage (NULL);
+	    usage (NULL, EXIT_FAILURE);
 	}
     }
 
@@ -217,7 +221,7 @@ main(int argc, char *argv[])
 	    name = "";
 	fprintf (stderr, "%s:  unable to open display \"%s\"\r\n",
 		 ProgramName, name);
-	exit (1);
+	exit (EXIT_FAILURE);
     }
 
     init_atoms(dpy);
@@ -244,7 +248,7 @@ main(int argc, char *argv[])
     run_queue();
 
     xcb_disconnect(dpy);
-    exit (0);
+    exit (EXIT_SUCCESS);
 }
 
 typedef struct {
