@@ -189,6 +189,14 @@ main(int argc, char *argv[])
 	      case 'v':			/* -version */
 		puts (PACKAGE_STRING);
 		exit (EXIT_SUCCESS);
+	      case '-':			/* -- options */
+		if (strcmp(arg, "--help") == 0) {
+		    usage (NULL, EXIT_SUCCESS);
+		} else if (strcmp(arg, "--version") == 0) {
+		    puts (PACKAGE_STRING);
+		    exit (EXIT_SUCCESS);
+		}
+		goto unknown;
 	    }
 
 	    for (cp = &arg[1]; *cp; cp++) {
@@ -206,6 +214,7 @@ main(int argc, char *argv[])
 		}
 	    }
 	} else {
+	  unknown:
 	    fprintf (stderr, "%s: unrecognized argument %s\n\n",
 		     ProgramName, arg);
 	    usage (NULL, EXIT_FAILURE);
