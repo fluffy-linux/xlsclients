@@ -22,18 +22,17 @@
 .\" other dealings in this Software without prior written authorization
 .\" from The Open Group.
 .\"
-.TH XLSCLIENTS 1 __xorgversion__
+.TH XLSCLIENTS 1 2025-04-05 __xorgversion__
 .SH NAME
 xlsclients - list client applications running on a display
 .SH SYNOPSIS
 .nf
 \fBxlsclients\fP [\fB\-display\fP \fIdisplayname\fP] [\fB-a\fP] [\fB-l\fP] \
 [\fB-m\fP \fImaxcmdlen\fP]
-
+.sp
 \fBxlsclients\fP \fB\-help\fP | \fB\-version\fP
 .fi
 .SH DESCRIPTION
-.PP
 .B Xlsclients
 is a utility for listing information about the client applications
 running on a display.
@@ -63,7 +62,6 @@ Print the program usage and exit.
 .B \-version
 Print the program version and exit.
 .SH ENVIRONMENT
-.PP
 .TP 8
 .B DISPLAY
 To get the default host, display number, and screen.
