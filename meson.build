@@ -37,12 +37,13 @@ conf.set_quoted('PACKAGE_STRING', package_string)
 
 # Replaces AC_USE_SYSTEM_EXTENSIONS
 if host_machine.system() == 'sunos'
-    add_project_arguments('-D__EXTENSIONS__', language: ['c'])
+    system_extensions = '-D__EXTENSIONS__'
 elif host_machine.system() == 'netbsd'
-    add_project_arguments('-D_OPENBSD_SOURCE', language: ['c'])
+    system_extensions = '-D_OPENBSD_SOURCE'
 else
-    add_project_arguments('-D_GNU_SOURCE', language: ['c'])
+    system_extensions = '-D_GNU_SOURCE'
 endif
+add_project_arguments(system_extensions, language: ['c'])
 
 cc = meson.get_compiler('c')
 
@@ -54,7 +55,8 @@ endif
 extra_sources = []
 
 # Use POSIX strnlen or the implementation supplied in this module
-have_strnlen = cc.has_function('strnlen')
+have_strnlen = cc.has_function('strnlen', prefix: '#include <string.h>',
+                               args: system_extensions)
 conf.set('HAVE_STRNLEN', have_strnlen ? '1' : false,
   description: 'Define to 1 if you have a working strnlen function.')
 if not have_strnlen
